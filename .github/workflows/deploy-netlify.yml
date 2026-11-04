@@ -23,4 +23,4 @@ jobs:
             echo "NETLIFY_AUTH_TOKEN ontbreekt nog"
             exit 0
           fi
-          npx --yes netlify-cli@17 deploy --prod --no-build --dir . --site warm-klepon-033d3d
+          npx --yes netlify-cli@17 deploy --prod --dir . --site warm-klepon-033d3d
