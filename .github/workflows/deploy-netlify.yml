@@ -1,0 +1,26 @@
+name: Publiceer naar Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Nieuwe afleveringen"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publiceren
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "NETLIFY_AUTH_TOKEN ontbreekt nog"
+            exit 0
+          fi
+          npx --yes netlify-cli@17 deploy --prod --no-build --dir . --site warm-klepon-033d3d
