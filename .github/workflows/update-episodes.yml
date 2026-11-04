@@ -21,8 +21,8 @@ jobs:
       - name: Wijzigingen bewaren
         run: |
           if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "Open Minded bot"
-            git config user.email "actions@users.noreply.github.com"
+            git config user.name "openminded-website"
+            git config user.email "352205404+openminded-website@users.noreply.github.com"
             git add -A
             git commit -m "Nieuwe aflevering toegevoegd"
             git push
