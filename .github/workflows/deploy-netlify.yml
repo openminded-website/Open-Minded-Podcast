@@ -3,9 +3,6 @@ name: Publiceer naar Netlify
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Nieuwe afleveringen"]
-    types: [completed]
   workflow_dispatch:
 
 jobs:

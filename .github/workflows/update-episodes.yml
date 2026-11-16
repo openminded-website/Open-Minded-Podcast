@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -19,6 +20,8 @@ jobs:
       - run: pip install pillow
       - run: python scripts/update_episodes.py
       - name: Wijzigingen bewaren
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "openminded-website"
@@ -26,6 +29,8 @@ jobs:
             git add -A
             git commit -m "Nieuwe aflevering toegevoegd"
             git push
+            # enkel publiceren als er echt iets nieuws is
+            gh workflow run deploy-netlify.yml --ref main
           else
             echo "Geen wijzigingen"
           fi
