@@ -30,7 +30,7 @@ jobs:
             git commit -m "Nieuwe aflevering toegevoegd"
             git push
             # enkel publiceren als er echt iets nieuws is
-            gh workflow run deploy-netlify.yml --ref main
+            gh workflow run pages.yml --ref main
           else
             echo "Geen wijzigingen"
           fi
