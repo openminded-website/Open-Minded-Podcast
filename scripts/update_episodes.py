@@ -155,6 +155,12 @@ def main(feed_path=None):
     eps = sorted(eps + added, key=lambda e: e["d"], reverse=True)
     (ROOT / "episodes.json").write_text(json.dumps(eps, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "episodes.js").write_text("window.EPS=" + json.dumps(eps, ensure_ascii=False) + ";\n", encoding="utf-8")
+    # cache-bust: nieuwe versie van episodes.js laten laden
+    import time
+    idx = ROOT / "index.html"
+    h = idx.read_text(encoding="utf-8")
+    h = re.sub(r'<script src="episodes\.js(\?v=\d+)?"></script>', f'<script src="episodes.js?v={time.strftime("%Y%m%d%H%M")}"></script>', h)
+    idx.write_text(h, encoding="utf-8")
     for e in added:
         print("Toegevoegd:", e["d"], e["t"], "|", e["g"])
 
