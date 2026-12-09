@@ -75,7 +75,7 @@ def chapters(text):
         end = hits[i + 1].start() if i + 1 < len(hits) else min(len(text), m.end() + 70)
         title = re.sub(r"[^\w\s?!'’.,&:-]", "", text[m.end():end]).strip(" -–—")
         if title:
-            rows.append(f"{m.group(1).lstrip('0') if not m.group(1).startswith('00:') else m.group(1)[1:]} {title}".replace(";", ","))
+            rows.append(f"{re.sub(r'^0(?=\d)', '', m.group(1))} {title}".replace(";", ","))
     return ";".join(rows), text[: hits[0].start()].strip()
 
 
