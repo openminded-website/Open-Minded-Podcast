@@ -128,10 +128,19 @@ def main(feed_path=None):
         sys.exit("Feed bevat geen afleveringen: niets gewijzigd.")
     videos = None
     added = []
+    renamed = []
+    by_guid = {e.get("guid"): e for e in eps}
     for it in items:
         guid = (it.findtext("guid") or "").strip()
         date = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
-        if date <= newest or guid in known:
+        if guid in by_guid:
+            # titel aangepast in de feed? dan ook op de site aanpassen
+            t, _ = split_title((it.findtext("title") or "").strip())
+            if t and by_guid[guid].get("t") != t:
+                renamed.append((by_guid[guid].get("t"), t))
+                by_guid[guid]["t"] = t
+            continue
+        if date <= newest:
             continue
         full = (it.findtext("title") or "").strip()
         title, guest = split_title(full)
@@ -149,7 +158,9 @@ def main(feed_path=None):
             "s": summary(intro or body), "ch": ch, "y": match_video(full, videos),
             "sp": (it.findtext("link") or SHOW).strip() or SHOW,
         })
-    if not added:
+    for old, new in renamed:
+        print("Titel aangepast:", old, "->", new)
+    if not added and not renamed:
         print("Geen nieuwe afleveringen.")
         return
     eps = sorted(eps + added, key=lambda e: e["d"], reverse=True)
